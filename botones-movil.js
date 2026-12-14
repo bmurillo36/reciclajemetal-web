@@ -5,6 +5,8 @@
    Si la web ya tiene su WhatsApp flotante (Joinchat en las de Ana; .wa-flotante, .wasap... en las nuestras) o su
    Llamar flotante al mismo numero, ese no se repite: se pinta solo lo que falte, encima de los suyos.
    v g (19/11/2026): los Llamar son pastillas con el numero entero (antes circulos con «916»/«630»).
+   v l (14/12/2026): escondidos mientras hay un aviso grande abajo (cookies) y algo más pequeños: tapaban el titular.
+   v j (23/11/2026): cuenta también donde no hay botones nuestros (formacion-online.es, cursosconstruccion.es).
    v i (23/11/2026): también las webs de fuera del servidor (ver BM).
    v h (23/11/2026): cuenta las pulsaciones de Llamar/WhatsApp (ver más abajo y conf.d/botones-clic.conf de nginx).
    formacion-online.es fuera: ya tiene su barra fija abajo con los dos telefonos y WhatsApp.
@@ -34,12 +36,9 @@
     'tpc60horas.es': '+34916170423',
     'reciclajemetal.es': '+34916170423',
     'renovartpc.es': '+34916170423',
-    'cursosconstruccion.es': '+34916170423',
     'tarjeta-tpc.es': '+34630292516'
   };
-  var WA = 'https://wa.me/34630292516', MOVIL = '+34630292516';
-  var tel = WEBS[location.hostname.replace(/^www\./, '')];
-  if (!tel || document.getElementById('bm')) return;
+  // v j (23/11/2026): el contador va ANTES de mirar la tabla, para contar tambien en las webs con su propia barra.
   // v i (23/11/2026): las webs que NO sirve el XXL+ (WordPress de Ana, prevencion.cc en IONOS, reciclajemetal.es en
   // GitHub) apuntan sus pulsaciones en el /__bm de www.prevencionmadrid.es, con w = la web (contar-botones.py).
   var web = location.hostname.replace(/^www\./, '');
@@ -48,10 +47,13 @@
   // página (los nuestros y los que ya traiga la web) se apunta en el servidor de la propia web (/__bm, sin IP ni cookies).
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href*="wa.me"],a[href*="whatsapp"]');
-    if (!a || !navigator.sendBeacon) return;
+    if (!a || a.__repetido || !navigator.sendBeacon) return;   // __repetido: clic que repite la propia web para su GTM (formacion-online.es, cursosconstruccion.es): ya contado
     var h = a.getAttribute('href') || '', n = h.replace(/\D/g, '').slice(-9);
     try { navigator.sendBeacon(BM + '?t=' + (/^tel:/.test(h) ? 'tel' : 'wa') + '&n=' + (n || '-') + '&b=' + (a.closest('#bm') ? 'boton' : 'web') + '&w=' + web); } catch (x) {}
   }, true);
+  var WA = 'https://wa.me/34630292516', MOVIL = '+34630292516';
+  var tel = WEBS[location.hostname.replace(/^www\./, '')];
+  if (!tel || document.getElementById('bm')) return;
   // Pedro 06/11: en todas tambien se puede llamar al 630 292 516 (si la web no lo tiene ya)
   var tels = tel === MOVIL ? [tel] : [tel, MOVIL];
   // lo que la web ya tiene flotando ABAJO (enlace fijo, o dentro de algo fijo a 1-2 niveles); la cabecera fija y lo escondido fuera de la pantalla no cuentan
@@ -83,7 +85,7 @@
   var movil = window.matchMedia('(max-width:820px)');
   function ajustar() {
     if (!movil.matches) return;
-    var H = innerHeight, abajo = 0, cand = [], yo = d.getBoundingClientRect();
+    var H = innerHeight, abajo = 0, cand = [], yo = d.getBoundingClientRect(), aviso = false;
     [].forEach.call(document.body.children, function (e) { cand.push(e); [].push.apply(cand, e.children); });
     cand.forEach(function (e) {
       if (e === d || e.contains(d) || (jc && (e === jc || e.contains(jc)))) return;
@@ -93,6 +95,9 @@
       if (r.height < 8 || r.width < 8 || r.top < H * 0.25) return;
       // franjas de abajo (cookies) y lo que caiga en nuestra columna (p. ej. el boton de «subir arriba»)
       if ((r.bottom > H - 10 && r.width > innerWidth * 0.6) || (r.bottom > H * 0.6 && r.left < yo.right && r.right > yo.left)) abajo = Math.max(abajo, H - r.top);
+      // v l (14/12/2026, crítica de diseño): un aviso grande abajo (cookies, >15 % de la pantalla) empujaba los 3 botones
+      // hasta el titular y lo tapaban. Mientras está, los botones se esconden (arriba sigue la franja con los teléfonos).
+      if (r.bottom > H * 0.9 && r.width > innerWidth * 0.6 && r.height > H * 0.15) aviso = true;
     });
     var base = abajo ? abajo + 12 : 18;
     if (jc) {
@@ -100,6 +105,7 @@
       base = rb && rb.height ? Math.max(base, H - rb.top) + 12 : base + 72;
     }
     d.style.bottom = base + 'px';
+    d.style.display = aviso ? 'none' : '';
   }
   ajustar();
   setInterval(ajustar, 800); // ponytail: sondeo cada 0,8 s (unos 50 elementos); MutationObserver si algun dia pesa
