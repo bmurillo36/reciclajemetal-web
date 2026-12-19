@@ -113,7 +113,10 @@ PLANTILLA = """<!doctype html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{sitio}{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{sitio}/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>{css}</style>
 <link rel="stylesheet" href="/botones-movil.css?v=20261214m"><script src="/botones-movil.js?v=20261214m" defer></script>
