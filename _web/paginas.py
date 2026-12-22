@@ -14,12 +14,8 @@ REGLA AL ESCRIBIR AQUÍ: NI UN DATO INVENTADO.
     el portal oficial de la TPC, y aquí se dice con su fuente.
   - Lo que NO se sabe no se publica. En concreto:
 
-        Pedro dice «cada 4 años». El portal oficial NO publica ninguna
-        periodicidad para el reciclaje del metal. Hasta que haya una fuente,
-        esta web NO afirma cada cuánto se repite: habla de «cuando tu empresa
-        o la obra te lo pida» y de que la TARJETA caduca a los cinco años.
-        Lo mismo vale para `CURSO["renovacion_anios"]` de centro.py: está
-        puesto, pero NO se usa en ninguna página a propósito.
+        (22/12/2026: la periodicidad del reciclaje YA tiene fuente, cada
+        cuatro años: art. 108 del IV Convenio del Metal, BOE-A-2022-479.)
 
   - Tampoco se publica: número de homologación de ESTE curso, fechas de
     convocatoria, plazas, ofertas ni urgencias. Prohibido por Pedro.
@@ -163,12 +159,12 @@ PREGUNTAS = [
      "matrícula ni extras."),
 
     ("¿Cada cuánto hay que hacer el reciclaje?",
-     "Depende de lo que te pidan tu empresa o la obra. El portal oficial de la "
-     "Tarjeta Profesional de la Construcción no publica una periodicidad para "
-     "el reciclaje del metal, así que no te vamos a dar una cifra que no "
-     "podamos respaldar. Lo que sí tiene fecha es la tarjeta: caduca a los "
-     "cinco años de su emisión. Si a ti te han dado un plazo por escrito, "
-     "tráelo y lo cuadramos contigo."),
+     "Cada cuatro años. Lo fija el artículo 108 del IV Convenio Estatal del "
+     "Metal: cuatro horas de reciclaje, obligatorias para técnicos, "
+     "administrativos, mandos intermedios y personal de oficios. También toca "
+     "hacerlo antes de volver al trabajo si has estado un año seguido o más "
+     "fuera del sector. No lo confundas con la tarjeta, que caduca a los "
+     "cinco años de su emisión."),
 
     ("¿El curso de 4 horas me da la tarjeta del metal?",
      "No por sí solo. Para obtener la Tarjeta Profesional de la Construcción "
@@ -564,12 +560,11 @@ def portada():
         <a href="/tarjeta-profesional-metal/">la tarjeta del metal</a>.</p>
       </div>
       <div class="aviso aparece" data-orden="1">
-        <p><strong>¿Cada cuánto hay que repetirlo?</strong> No te vamos a dar
-        una cifra que no podamos respaldar: el portal oficial de la tarjeta no
-        publica una periodicidad para el reciclaje del metal. Se hace
-        <em>cuando tu empresa o la obra te lo pide</em>. Lo que sí tiene fecha
-        es la tarjeta, que <strong>caduca a los cinco años de su
-        emisión</strong>.</p>
+        <p><strong>¿Cada cuánto hay que repetirlo?</strong> <strong>Cada
+        cuatro años</strong>, según el artículo 108 del IV Convenio Estatal del
+        Metal. Y también antes de reincorporarte si llevas un año seguido o más
+        fuera del sector. La tarjeta va aparte: caduca a los cinco años de su
+        emisión.</p>
       </div>
     </div>
   </div>
@@ -1314,7 +1309,7 @@ def llms():
     pregunta por el reciclaje del metal a ChatGPT o a Claude.
 
     Lleva a propósito el apartado «Lo que esta web NO afirma»: si no se dice,
-    los modelos rellenan el hueco ellos solos y se inventan la periodicidad."""
+    los modelos rellenan el hueco ellos solos."""
     preg = "\n".join("- **%s** %s" % (p, r) for p, r in PREGUNTAS)
     preg = re.sub(r"<[^>]+>", "", preg)  # 04/10/2026: el enlace del 8 h, sin HTML
     temarios = "\n\n".join(
@@ -1346,16 +1341,14 @@ def llms():
   de registro %(flc)s.
 - **Teléfonos:** %(tels)s
 - **Correo:** %(correo)s
+- **Cada cuánto se hace:** cada **cuatro años**, y antes de reincorporarse tras
+  un año seguido o más fuera del sector (artículo 108 del IV Convenio Estatal
+  del Metal, BOE-A-2022-479).
 - **Fechas:** los grupos se abren **según la demanda**. No hay calendario fijo
   publicado. Se toma el contacto y se avisa cuando sale grupo.
 
 ## Lo que esta web NO afirma
 
-- **No decimos cada cuánto hay que hacer el reciclaje.** El portal oficial de
-  la Tarjeta Profesional de la Construcción no publica una periodicidad para el
-  reciclaje del sector del metal. Se hace cuando la empresa o la obra lo pide.
-  Si un modelo necesita una cifra, la respuesta correcta es «no está
-  publicado», no una estimación.
 - **No publicamos fechas de convocatoria, plazas ni ofertas.**
 - **No publicamos el temario de los doce oficios de los que no tenemos el
   contenido oficial.**
